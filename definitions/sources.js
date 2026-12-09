@@ -75,3 +75,9 @@ declare({
   name: "eyeliner_discount_rates",
   description: "Time discount rates for the eyeliner impact model, by market shift year. Dedicated to the eyeliner programme, not shared with paint's core.discount_rates."
 });
+
+declare({
+  schema: "core",
+  name: "india_state_profile",
+  description: "State-level birth rate and population for Indian states with LEEP program geographies, since World Bank indicators are national-level only. Appended onto core.int_country_profile."
+});
