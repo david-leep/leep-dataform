@@ -19,9 +19,8 @@ config {
 SELECT
   country_name,
   country_code,
-  CAST(birth_rate_crude AS FLOAT64) AS birth_rate_crude,
-  -- population_total is comma-formatted in the sheet; strip commas before casting.
-  CAST(REPLACE(population_total, ',', '') AS INT64) AS population_total
+  birth_rate_crude,
+  population_total
 FROM
   ${ref("india_state_profile")}
 WHERE country_code IS NOT NULL
