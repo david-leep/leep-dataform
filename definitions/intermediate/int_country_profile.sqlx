@@ -44,6 +44,7 @@ population_data AS (
 world_bank_profile AS (
   SELECT
     c.country_code,
+    c.region,
     c.income_group,
     pd.country_name,
     pd.birth_rate,
@@ -61,11 +62,12 @@ world_bank_profile AS (
 ),
 
 -- World Bank indicators are national-level only, so Indian states used by LEEP program
--- geographies are appended here from a dedicated sheet, defaulting to India's own income
--- group. urban_rate is left NULL: not supplied by the sheet.
+-- geographies are appended here from a dedicated sheet, defaulting to India's own region
+-- and income group. urban_rate is left NULL: not supplied by the sheet.
 india_state_profile AS (
   SELECT
     country_code,
+    'South Asia' AS region,
     'Lower middle income' AS income_group,
     country_name,
     birth_rate_crude AS birth_rate,
