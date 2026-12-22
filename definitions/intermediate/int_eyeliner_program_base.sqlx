@@ -26,8 +26,8 @@ WITH cp AS (SELECT * FROM ${ref("int_country_profile")}),
      -- Step 1: join all sources, compute the counterfactual window in years
      joined AS (
        SELECT
-         cp.country_name,
-         cp.country_code,
+         cf.country_name,
+         cf.country_code,
          cp.region,
          cp.income_group,
          cp.annual_number_of_births,
@@ -57,9 +57,9 @@ WITH cp AS (SELECT * FROM ${ref("int_country_profile")}),
          dr.health_dalys_discount_rate,
          dr.income_dalys_discount_rate
        FROM cp
-       INNER JOIN cf   ON cp.country_code = cf.country_code
-       LEFT JOIN prev  ON cp.country_code = prev.country_code
-       LEFT JOIN bll   ON cp.country_code = bll.country_code
+       INNER JOIN cf   ON cp.country_code = cf.demographic_country_code
+       LEFT JOIN prev  ON cf.country_code = prev.country_code
+       LEFT JOIN bll   ON cf.country_code = bll.country_code
        LEFT JOIN dr    ON dr.market_shift_year = cf.market_shift_year
        CROSS JOIN pa
        CROSS JOIN paint_pa
