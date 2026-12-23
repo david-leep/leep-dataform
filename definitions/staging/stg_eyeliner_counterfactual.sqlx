@@ -7,7 +7,7 @@ config {
   dependencies: ["external_tables"],
   assertions: {
     uniqueKey: ["country_code"],
-    nonNull: ["country_code"],
+    nonNull: ["country_code", "demographic_country_code"],
     rowConditions: [
       "lead_market_reduction_percentage BETWEEN 0 AND 1",
       "program_success_probability BETWEEN 0 AND 1"
@@ -18,6 +18,10 @@ config {
 SELECT
   country_name,
   country_code,
+  -- Which country's World Bank demographic profile (births, etc.) this program borrows.
+  -- Usually the same as country_code, except for programs that split one country into
+  -- multiple rows (e.g. by product/brand) without a demographic source of their own.
+  demographic_country_code,
   program,
   status,
   source_of_funding,
